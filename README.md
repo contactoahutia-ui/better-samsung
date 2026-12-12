@@ -62,7 +62,8 @@ Alternativa manual con Tizen Studio: crea un perfil de certificado Samsung (Cert
    Antes, cambia la *Host PC IP* del modo desarrollador a `127.0.0.1` y reinicia la TV manteniendo pulsado el botón de encendido; si no, TizenBrew no puede inyectar el script.
 3. Vuelve al inicio (icono de la casa), espera a que arriba ponga "Servicio conectado" y abre **Better xCloud**. La primera vez puede recargarse sola una vez.
    Ábrelo justo después de abrir TizenBrew: si antes has entrado en otro módulo (por ejemplo TizenTube), cierra TizenBrew del todo y vuelve a abrirlo.
-   Abajo a la izquierda sale unos segundos un recuadro de diagnóstico; si pone "Botón de Better xCloud detectado", todo funciona. El error `SecurityError: Blocked a frame…` que a veces aparece viene de la propia web de Xbox y no afecta.
+   Si algo falla, pon `BX_TIZEN_DEBUG = true` en `src/tizen-header.js` y reconstruye: aparece una consola abajo a la izquierda con tiempos y errores. El error `SecurityError: Blocked a frame…` viene de la propia web de Xbox y no afecta.
+   Si inicias sesión desde la app, después cierra TizenBrew y vuelve a abrirlo: el salto a la web de Microsoft desconecta la inyección.
 4. Para abrir los ajustes de Better xCloud pulsa el botón **rojo (A)** del mando a distancia, o el botón "Better xCloud" arriba a la derecha.
 5. Inicia sesión: el script te lleva al login con código; abre en el móvil la dirección que aparece en pantalla e introduce el código.
 

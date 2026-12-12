@@ -1,6 +1,6 @@
 {
   "name": "better-xcloud-tizenbrew",
-  "version": "6.7.13-r10",
+  "version": "6.7.13-r11",
   "description": "Better xCloud (redphx) como módulo de TizenBrew para televisores Samsung con Tizen",
   "license": "MIT",
   "packageType": "mods",
@@ -11,5 +11,5 @@
   "keys": [
     "ColorF0Red"
   ],
-  "moduleRevision": 10
+  "moduleRevision": 11
 }

@@ -1,15 +1,16 @@
 /*
  * Cabecera ES5 del módulo de TizenBrew. Va FUERA del userscript para que se
  * ejecute aunque el resto falle, y muestra un recuadro de diagnóstico abajo a
- * la izquierda (solo en xbox.com, ventana principal). Para quitarlo, pon
- * BX_TIZEN_DEBUG = false.
+ * la izquierda (solo en xbox.com, ventana principal) si BX_TIZEN_DEBUG = true.
+ * También muestra el botón de ajustes de Better xCloud y lo abre con el botón
+ * rojo del mando, con o sin diagnóstico.
  */
-var BX_TIZEN_DEBUG = true;
+var BX_TIZEN_DEBUG = false;
 (function () {
-    if (!BX_TIZEN_DEBUG) { window.__BX_TIZEN_LOG = function () {}; return; }
     if (window.location.hostname !== 'www.xbox.com' || window.top !== window) { window.__BX_TIZEN_LOG = function () {}; return; }
     var box = null, lines = [];
     function render() {
+        if (!BX_TIZEN_DEBUG) return;
         var root = document.body || document.documentElement;
         if (!root) { setTimeout(render, 200); return; }
         if (!box) {
