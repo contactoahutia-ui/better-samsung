@@ -1,0 +1,19 @@
+# Limpia la caché de jsDelivr cada vez que cambia main, para que TizenBrew
+# descargue enseguida la versión nueva del módulo (si no, jsDelivr puede
+# seguir sirviendo la anterior durante días). También se puede lanzar a mano
+# desde la pestaña Actions.
+name: Limpiar caché de jsDelivr
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  purgar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Purgar archivos del módulo
+        run: |
+          for f in package.json dist/userScript.js; do
+            curl -fsS "https://purge.jsdelivr.net/gh/${{ github.repository }}/$f"
+            echo
+          done
