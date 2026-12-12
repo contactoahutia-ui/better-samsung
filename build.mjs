@@ -25,7 +25,19 @@ const version = (script.match(/@version\s+(\S+)/) || [])[1];
 if (!version) throw new Error('No se encontró la versión del userscript.');
 
 mkdirSync(join(here, 'dist'), { recursive: true });
-writeFileSync(join(here, 'dist', 'userScript.js'), script.replace(MARK, prelude));
+let out = script.replace(MARK, prelude);
+// Los TV Samsung antiguos usan Chromium viejo (2020 = M69, 2021 = M76).
+// Si el navegador no entiende la sintaxis, descarta el script entero, así que
+// lo transpilamos con esbuild (npm i esbuild) a una sintaxis compatible.
+try {
+    const esbuild = await import('esbuild');
+    out = (await esbuild.transform(out, { target: 'chrome69', loader: 'js', charset: 'utf8', legalComments: 'inline' })).code;
+    console.log('Transpilado a chrome69 con esbuild.');
+} catch (e) {
+    if (e && e.code === 'ERR_MODULE_NOT_FOUND') console.warn('AVISO: esbuild no está instalado; el script no se transpila (npm i esbuild).');
+    else throw e;
+}
+writeFileSync(join(here, 'dist', 'userScript.js'), out);
 
 const pkgPath = join(here, 'package.json');
 const pkg = JSON.parse(readFileSync(pkgPath, 'utf8'));

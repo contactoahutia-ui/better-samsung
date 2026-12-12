@@ -66,6 +66,7 @@ Alternativa manual con Tizen Studio: crea un perfil de certificado Samsung (Cert
 ## Actualizar Better xCloud
 
 ```bash
+npm i esbuild              # una vez: transpila para TV antiguas
 node build.mjs --download   # baja la última versión y regenera dist/userScript.js
 ```
 
