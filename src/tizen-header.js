@@ -59,10 +59,22 @@ var BX_TIZEN_DEBUG = true;
     window.addEventListener('unhandledrejection', function (e) {
         var r = e.reason; log('Promesa rechazada: ' + (r && r.message ? r.message : r));
     });
+    // Botón ROJO (A) del mando a distancia: abre los ajustes de Better xCloud.
+    window.addEventListener('keydown', function (e) {
+        if (e.keyCode === 403) {
+            var b = document.querySelector('.bx-header-settings-button');
+            if (b) { b.classList.remove('bx-gone'); b.click(); log('Abriendo ajustes de Better xCloud'); }
+            else log('Aún no está el botón de Better xCloud');
+        }
+    }, true);
     var t0 = Date.now();
     (function check() {
-        if (document.querySelector('.bx-header-settings-button')) {
-            log('Botón de Better xCloud detectado. Todo bien.');
+        var btn = document.querySelector('.bx-header-settings-button');
+        if (btn) {
+            // Better xCloud lo deja oculto hasta que carga la lista de servidores,
+            // que puede no llegar nunca (región no soportada). Lo mostramos ya.
+            btn.classList.remove('bx-gone');
+            log('Botón de Better xCloud detectado. Botón ROJO del mando = ajustes.');
             setTimeout(function () { if (box) box.style.display = 'none'; }, 30000);
         } else if (Date.now() - t0 < 40000) setTimeout(check, 1000);
         else log('No apareció el botón de Better xCloud en 40 s.');
