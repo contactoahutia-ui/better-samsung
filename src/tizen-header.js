@@ -5,11 +5,6 @@
  * BX_TIZEN_DEBUG = false.
  */
 var BX_TIZEN_DEBUG = true;
-// Aviso inequívoco (temporal) para saber si TizenBrew entrega el script.
-if (BX_TIZEN_DEBUG && window.top === window && !window.__BX_TIZEN_ALERTED) {
-    window.__BX_TIZEN_ALERTED = true;
-    try { alert('[BX Tizen r' + 6 + '] Script recibido en ' + window.location.href); } catch (e) {}
-}
 (function () {
     if (!BX_TIZEN_DEBUG) { window.__BX_TIZEN_LOG = function () {}; return; }
     if (window.location.hostname !== 'www.xbox.com' || window.top !== window) { window.__BX_TIZEN_LOG = function () {}; return; }
@@ -36,7 +31,7 @@ if (BX_TIZEN_DEBUG && window.top === window && !window.__BX_TIZEN_ALERTED) {
     // React puede reemplazar el body; volvemos a colocar el recuadro.
     setInterval(function () { if (box && !box.parentNode) render(); }, 1000);
     log('[BX Tizen] Script recibido. Chromium ' +
-        ((navigator.userAgent.match(/Chrome\/(\d+)/) || [])[1] || '?') + ', readyState ' + document.readyState);
+        ((navigator.userAgent.match(/(?:Chrome|Chromium)\/(\d+)/) || navigator.userAgent.match(/Tizen [\d.]+/) || [])[1] || (navigator.userAgent.match(/Tizen [\d.]+/) || ['?'])[0]) + ', readyState ' + document.readyState);
     window.addEventListener('error', function (e) {
         log('Error: ' + (e.message || e) + (e.filename ? ' @' + String(e.filename).split('/').pop() + ':' + e.lineno : ''));
     });

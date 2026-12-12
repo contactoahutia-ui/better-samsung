@@ -10,13 +10,6 @@ var __privateAdd = (obj, member, value) => member.has(obj) ? __typeError("Cannot
 var __privateSet = (obj, member, value, setter) => (__accessCheck(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
 var __privateMethod = (obj, member, method) => (__accessCheck(obj, member, "access private method"), method);
 var BX_TIZEN_DEBUG = true;
-if (BX_TIZEN_DEBUG && window.top === window && !window.__BX_TIZEN_ALERTED) {
-  window.__BX_TIZEN_ALERTED = true;
-  try {
-    alert("[BX Tizen r6] Script recibido en " + window.location.href);
-  } catch (e) {
-  }
-}
 (function() {
   if (!BX_TIZEN_DEBUG) {
     window.__BX_TIZEN_LOG = function() {
@@ -52,7 +45,7 @@ if (BX_TIZEN_DEBUG && window.top === window && !window.__BX_TIZEN_ALERTED) {
   setInterval(function() {
     if (box && !box.parentNode) render();
   }, 1e3);
-  log("[BX Tizen] Script recibido. Chromium " + ((navigator.userAgent.match(/Chrome\/(\d+)/) || [])[1] || "?") + ", readyState " + document.readyState);
+  log("[BX Tizen] Script recibido. Chromium " + ((navigator.userAgent.match(/(?:Chrome|Chromium)\/(\d+)/) || navigator.userAgent.match(/Tizen [\d.]+/) || [])[1] || (navigator.userAgent.match(/Tizen [\d.]+/) || ["?"])[0]) + ", readyState " + document.readyState);
   window.addEventListener("error", function(e) {
     log("Error: " + (e.message || e) + (e.filename ? " @" + String(e.filename).split("/").pop() + ":" + e.lineno : ""));
   });

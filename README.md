@@ -60,7 +60,9 @@ Alternativa manual con Tizen Studio: crea un perfil de certificado Samsung (Cert
 1. Abre TizenBrew en el TV.
 2. Entra en el **Module Manager** → *Añadir módulo GitHub* y escribe `zavanet1/better-samsung` (sin `gh/`).
    Antes, cambia la *Host PC IP* del modo desarrollador a `127.0.0.1` y reinicia la TV manteniendo pulsado el botón de encendido; si no, TizenBrew no puede inyectar el script.
-3. Vuelve al inicio (icono de la casa) y abre **Better xCloud**. La primera vez puede recargarse sola una vez.
+3. Vuelve al inicio (icono de la casa), espera a que arriba ponga "Servicio conectado" y abre **Better xCloud**. La primera vez puede recargarse sola una vez.
+   Ábrelo justo después de abrir TizenBrew: si antes has entrado en otro módulo (por ejemplo TizenTube), cierra TizenBrew del todo y vuelve a abrirlo.
+   Abajo a la izquierda sale unos segundos un recuadro de diagnóstico; si pone "Botón de Better xCloud detectado", todo funciona. El error `SecurityError: Blocked a frame…` que a veces aparece viene de la propia web de Xbox y no afecta.
 4. Inicia sesión: el script te lleva al login con código; abre en el móvil la dirección que aparece en pantalla e introduce el código.
 
 ## Actualizar Better xCloud
