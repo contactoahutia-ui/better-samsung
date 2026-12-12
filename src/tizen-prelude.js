@@ -17,7 +17,11 @@
     }
 
     // Better xCloud solo debe correr en xbox.com/.../play, en la ventana principal
-    if (window.location.hostname !== 'www.xbox.com' || !window.location.pathname.includes('/play') || window.top !== window) {
+    // (y en /auth/msa: tras iniciar sesión Better xCloud fuerza ahí una recarga
+    // completa al volver a /play; si no corre en esa página, /play se abre sin él)
+    var BX_PATH = window.location.pathname;
+    var BX_IS_AUTH = BX_PATH.indexOf('/auth/msa') !== -1;
+    if (window.location.hostname !== 'www.xbox.com' || (BX_PATH.indexOf('/play') === -1 && !BX_IS_AUTH) || window.top !== window) {
         throw new Error('[Better xCloud] Ignore');
     }
 
@@ -33,13 +37,15 @@
     // en la recarga el script ya está en caché y entra a tiempo.
     try {
         var BX_RELOAD_KEY = 'bx-tizen-late-reload';
-        if (document.readyState !== 'loading') {
-            if (!window.sessionStorage.getItem(BX_RELOAD_KEY)) {
-                window.sessionStorage.setItem(BX_RELOAD_KEY, '1');
+        var lastReload = parseInt(window.sessionStorage.getItem(BX_RELOAD_KEY) || '0', 10);
+        if (!BX_IS_AUTH && document.readyState !== 'loading') {
+            // Como mucho una recarga cada 15 s, para no entrar en bucle
+            if (Date.now() - lastReload > 15000) {
+                window.sessionStorage.setItem(BX_RELOAD_KEY, String(Date.now()));
                 window.location.reload();
                 throw new Error('[Better xCloud] Reloading to inject earlier');
             }
-        } else {
+        } else if (!BX_IS_AUTH) {
             window.sessionStorage.removeItem(BX_RELOAD_KEY);
         }
     } catch (e) {
