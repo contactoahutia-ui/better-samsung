@@ -5,7 +5,7 @@
  * También muestra el botón de ajustes de Better xCloud y lo abre con el botón
  * rojo del mando, con o sin diagnóstico.
  */
-var BX_TIZEN_DEBUG = false;
+var BX_TIZEN_DEBUG = true;
 (function () {
     if (window.location.hostname !== 'www.xbox.com' || window.top !== window) { window.__BX_TIZEN_LOG = function () {}; return; }
     var box = null, lines = [];
