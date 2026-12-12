@@ -29,6 +29,6 @@ writeFileSync(join(here, 'dist', 'userScript.js'), script.replace(MARK, prelude)
 
 const pkgPath = join(here, 'package.json');
 const pkg = JSON.parse(readFileSync(pkgPath, 'utf8'));
-pkg.version = version.replace(/-beta.*$/, '');
+pkg.version = version.replace(/-beta.*$/, '') + (pkg.moduleRevision ? '-r' + pkg.moduleRevision : '');
 writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + '\n');
 console.log('Listo: dist/userScript.js (Better xCloud ' + version + ')');

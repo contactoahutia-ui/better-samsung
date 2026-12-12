@@ -8,7 +8,7 @@ Better xCloud no es una app: es un *userscript* que modifica la web `xbox.com/pl
 
 - En LG webOS, el sistema trae una función para inyectar userscripts y por eso redphx publica un .ipk.
 - **Tizen no tiene nada equivalente.** Una app .wgt normal puede abrir xbox.com, pero no puede meter código dentro de esa página (otro origen; además xbox.com no se deja cargar en un iframe y el inicio de sesión de Microsoft no funcionaría desde el origen de la app).
-- **TizenBrew** sí lo resuelve: es un .wgt que se instala una vez en modo desarrollador y que inyecta scripts en webs mediante el depurador del propio navegador del TV, antes de que cargue la página (`evaluateScriptOnDocumentStart`). Es lo que usa, por ejemplo, TizenTube.
+- **TizenBrew** sí lo resuelve: es un .wgt que se instala una vez en modo desarrollador y que inyecta scripts en webs mediante el depurador del propio navegador del TV, en cuanto se crea la página. Es lo que usa, por ejemplo, TizenTube.
 
 Así que el `.wgt` que instalas en el TV es TizenBrew, y Better xCloud entra como módulo.
 
@@ -16,10 +16,10 @@ Así que el `.wgt` que instalas en el TV es TizenBrew, y Better xCloud entra com
 
 | Archivo | Qué es |
 |---|---|
-| `package.json` | Manifiesto del módulo de TizenBrew (`packageType: mods`, abre `https://www.xbox.com/play`) |
+| `package.json` | Manifiesto del módulo de TizenBrew (`packageType: mods`, abre `https://www.xbox.com/play`). `moduleRevision` se suma a la versión (p. ej. 6.7.13-r2) |
 | `dist/userScript.js` | El script que se inyecta: Better xCloud 6.7.13 + el bloque para Tizen |
 | `src/better-xcloud.user.js` | Userscript original, sin tocar (release v6.7.13) |
-| `src/tizen-prelude.js` | Bloque para Tizen: solo actúa en xbox.com/play, cambia el login de Microsoft por el login con código (desde el móvil), activa la interfaz para mando y añade dos polyfills para motores Chromium antiguos |
+| `src/tizen-prelude.js` | Bloque para Tizen: solo actúa en xbox.com/play, cambia el login de Microsoft por el login con código (desde el móvil), activa la interfaz para mando añade dos polyfills para motores Chromium antiguos y recarga la página una vez si el script llegó tarde |
 | `build.mjs` | Regenera `dist/userScript.js`. `node build.mjs --download` baja antes la última versión estable |
 | `LICENSE-better-xcloud.txt` | Licencia MIT original de Better xCloud (hay que conservarla) |
 
@@ -58,8 +58,9 @@ Alternativa manual con Tizen Studio: crea un perfil de certificado Samsung (Cert
 ### 4. Añadir Better xCloud en TizenBrew
 
 1. Abre TizenBrew en el TV.
-2. Entra en el **Module Manager** y añade: `gh/zavanet1/better-samsung`
-3. Vuelve al inicio y abre **Better xCloud**.
+2. Entra en el **Module Manager** → *Añadir módulo GitHub* y escribe `zavanet1/better-samsung` (sin `gh/`).
+   Antes, cambia la *Host PC IP* del modo desarrollador a `127.0.0.1` y reinicia la TV manteniendo pulsado el botón de encendido; si no, TizenBrew no puede inyectar el script.
+3. Vuelve al inicio (icono de la casa) y abre **Better xCloud**. La primera vez puede recargarse sola una vez.
 4. Inicia sesión: el script te lleva al login con código; abre en el móvil la dirección que aparece en pantalla e introduce el código.
 
 ## Actualizar Better xCloud
@@ -68,7 +69,7 @@ Alternativa manual con Tizen Studio: crea un perfil de certificado Samsung (Cert
 node build.mjs --download   # baja la última versión y regenera dist/userScript.js
 ```
 
-Sube los archivos cambiados al repositorio. jsDelivr guarda caché; para forzar la actualización abre
+Si cambias el bloque para Tizen, sube también `moduleRevision` en `package.json`. Sube los archivos cambiados al repositorio. jsDelivr guarda caché; para forzar la actualización abre
 `https://purge.jsdelivr.net/gh/zavanet1/better-samsung/dist/userScript.js` y `.../package.json`, y reinicia TizenBrew.
 
 ## Limitaciones conocidas
