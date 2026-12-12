@@ -5,6 +5,11 @@
  * BX_TIZEN_DEBUG = false.
  */
 var BX_TIZEN_DEBUG = true;
+// Aviso inequívoco (temporal) para saber si TizenBrew entrega el script.
+if (BX_TIZEN_DEBUG && window.top === window && !window.__BX_TIZEN_ALERTED) {
+    window.__BX_TIZEN_ALERTED = true;
+    try { alert('[BX Tizen r' + 6 + '] Script recibido en ' + window.location.href); } catch (e) {}
+}
 (function () {
     if (!BX_TIZEN_DEBUG) { window.__BX_TIZEN_LOG = function () {}; return; }
     if (window.location.hostname !== 'www.xbox.com' || window.top !== window) { window.__BX_TIZEN_LOG = function () {}; return; }
