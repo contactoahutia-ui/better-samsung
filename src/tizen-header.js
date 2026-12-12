@@ -23,8 +23,9 @@ var BX_TIZEN_DEBUG = true;
         box.style.display = '';
     }
     function log(msg) {
-        lines.push(msg);
-        if (lines.length > 8) lines.shift();
+        var t = (window.performance && performance.now) ? (performance.now() / 1000).toFixed(1) + 's ' : '';
+        lines.push(t + msg);
+        if (lines.length > 14) lines.shift();
         render();
     }
     window.__BX_TIZEN_LOG = log;
@@ -32,6 +33,26 @@ var BX_TIZEN_DEBUG = true;
     setInterval(function () { if (box && !box.parentNode) render(); }, 1000);
     log('[BX Tizen] Script recibido. Chromium ' +
         ((navigator.userAgent.match(/(?:Chrome|Chromium)\/(\d+)/) || navigator.userAgent.match(/Tizen [\d.]+/) || [])[1] || (navigator.userAgent.match(/Tizen [\d.]+/) || ['?'])[0]) + ', readyState ' + document.readyState);
+    // Copia en pantalla los mensajes de consola de Better xCloud y los errores.
+    ['log', 'info', 'warn', 'error'].forEach(function (level) {
+        var orig = console[level];
+        console[level] = function () {
+            try {
+                var parts = [];
+                for (var i = 0; i < arguments.length; i++) {
+                    var a = arguments[i];
+                    parts.push(typeof a === 'string' ? a.replace(/%c/g, '') : (a && a.message) ? a.message : String(a));
+                }
+                var text = parts.join(' ');
+                if (level === 'error' || level === 'warn' || /Better xCloud|\[Bx|Bx[A-Z]|BX_/.test(text)) {
+                    log(level.toUpperCase() + ': ' + text.slice(0, 160));
+                }
+            } catch (e) {}
+            return orig.apply(console, arguments);
+        };
+    });
+    document.addEventListener('DOMContentLoaded', function () { log('Página: DOMContentLoaded'); });
+    window.addEventListener('load', function () { log('Página: load completo'); });
     window.addEventListener('error', function (e) {
         log('Error: ' + (e.message || e) + (e.filename ? ' @' + String(e.filename).split('/').pop() + ':' + e.lineno : ''));
     });
@@ -42,7 +63,7 @@ var BX_TIZEN_DEBUG = true;
     (function check() {
         if (document.querySelector('.bx-header-settings-button')) {
             log('Botón de Better xCloud detectado. Todo bien.');
-            setTimeout(function () { if (box) box.style.display = 'none'; }, 10000);
+            setTimeout(function () { if (box) box.style.display = 'none'; }, 30000);
         } else if (Date.now() - t0 < 40000) setTimeout(check, 1000);
         else log('No apareció el botón de Better xCloud en 40 s.');
     })();
