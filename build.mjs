@@ -33,13 +33,13 @@ const body = script.replace(MARK, prelude).replace(/^\s*\/\/ ==UserScript==[\s\S
 let out = header + '\ntry {\n(function () {\n' + body + '\n})();\nwindow.__BX_TIZEN_LOG("[BX Tizen] Better xCloud arrancó sin errores.");\n} catch (e) {\n' +
     '  var m = String(e && e.message);\n  if (m.indexOf("[Better xCloud]") === 0) window.__BX_TIZEN_LOG("[BX Tizen] " + m);\n' +
     '  else window.__BX_TIZEN_LOG("[BX Tizen] Fallo al arrancar: " + m + (e && e.stack ? "\\n" + String(e.stack).split("\\n").slice(0, 3).join("\\n") : ""));\n}\n';
-// Los TV Samsung antiguos usan Chromium viejo (2020 = M69, 2021 = M76).
-// Si el navegador no entiende la sintaxis, descarta el script entero, así que
-// lo transpilamos con esbuild (npm i esbuild) a una sintaxis compatible.
+// Tizen 6.5 (TV 2022) usa Chromium 85: transpilamos a esa base y minificamos
+// para que el TV lo descargue, compile y ejecute más rápido.
+// (npm i esbuild)
 try {
     const esbuild = await import('esbuild');
-    out = (await esbuild.transform(out, { target: 'chrome69', loader: 'js', charset: 'utf8', legalComments: 'inline' })).code;
-    console.log('Transpilado a chrome69 con esbuild.');
+    out = (await esbuild.transform(out, { target: 'chrome85', loader: 'js', charset: 'utf8', legalComments: 'none', minify: true, keepNames: true })).code;
+    console.log('Transpilado y minificado (chrome85) con esbuild.');
 } catch (e) {
     if (e && e.code === 'ERR_MODULE_NOT_FOUND') console.warn('AVISO: esbuild no está instalado; el script no se transpila (npm i esbuild).');
     else throw e;
