@@ -1,12 +1,13 @@
 {
   "name": "better-xcloud-tizenbrew",
-  "version": "6.7.13",
+  "version": "6.7.13-r2",
   "description": "Better xCloud (redphx) como módulo de TizenBrew para televisores Samsung con Tizen",
   "license": "MIT",
   "packageType": "mods",
   "appName": "Better xCloud",
   "websiteURL": "https://www.xbox.com/play",
   "main": "dist/userScript.js",
-  "evaluateScriptOnDocumentStart": true,
-  "keys": []
+  "evaluateScriptOnDocumentStart": false,
+  "keys": [],
+  "moduleRevision": 2
 }
