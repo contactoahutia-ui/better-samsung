@@ -49,7 +49,7 @@
     // Diagnóstico en pantalla: confirma que el script entró y muestra errores.
     // Para quitarlo, pon DEBUG = false.
     (function () {
-        var DEBUG = true; // BX_TIZEN_DEBUG
+        var DEBUG = false; // BX_TIZEN_DEBUG
         if (!DEBUG) return;
         var box = null, lines = [];
         function show(msg, color) {
